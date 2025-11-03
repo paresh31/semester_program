@@ -1,0 +1,531 @@
+---------------------------------------------  1.2 GCD of two numbers  --------------------------------------------
+
+CREATE OR REPLACE PROCEDURE find_gcd (
+    num1 IN NUMBER,
+    num2 IN NUMBER,
+    gcd OUT NUMBER
+)
+IS
+    rem NUMBER;
+BEGIN
+    IF num2 = 0 THEN
+        gcd := num1;
+    ELSE
+        rem := MOD(num1, num2);
+        find_gcd(num2, rem, gcd);
+    END IF;
+END;
+/
+
+DECLARE
+    x NUMBER := 12;
+    y NUMBER := 18;
+    result NUMBER;
+BEGIN
+    find_gcd(x, y, result);
+    DBMS_OUTPUT.PUT_LINE('GCD of ' || x || ' and ' || y || ' is ' || result);
+END;
+/
+
+------------------------------------------------------- 2.2 Palindrome number ------------------------------------------------------
+
+DECLARE
+   n number;
+   m number;
+   temp number:=0;
+   rem number;
+BEGIN
+   n :=&n;
+   m :=n;
+   while n>0
+   loop
+      rem := mod(n,10);
+      temp := (temp*10)+rem;
+      n := trunc(n/10);
+   end loop;
+   if m = temp
+   then
+      dbms_output.put_line('Palindrome');
+   else
+      dbms_output.put_line('Not Palindrome');
+   end if;
+END;
+
+------------------------------------------------------- 3.2 Prime number ------------------------------------------------------
+
+CREATE OR REPLACE PROCEDURE check_prime (
+    num IN NUMBER
+)
+IS
+    is_prime BOOLEAN := TRUE;
+    i NUMBER := 2;
+BEGIN
+    IF num <= 1 THEN
+        is_prime := FALSE;
+    ELSE
+        WHILE i <= num / 2 LOOP
+            IF MOD(num, i) = 0 THEN
+                is_prime := FALSE;
+                EXIT;
+            END IF;
+            i := i + 1;
+        END LOOP;
+    END IF;
+
+    IF is_prime THEN
+        DBMS_OUTPUT.PUT_LINE(num || ' is a prime number.');
+    ELSE
+        DBMS_OUTPUT.PUT_LINE(num || ' is not a prime number.');
+    END IF;
+END;
+/
+
+BEGIN
+    check_prime(17);
+END;
+/
+
+------------------------------------------------------- 4.2 Factorial of a number ---------------------------------------------
+
+create or replace function factorial(
+    m number
+)
+    return number 
+is
+    fact number:=1;
+    i number:=1;
+begin
+      if(m=0) then 
+       return 1;
+      else
+       while i<=m 
+       loop
+        fact:=fact*i;
+        i:=i+1;
+       end loop;
+      end if;
+      return fact;
+end;
+/
+
+declare
+  n number:=&n;
+  result number;
+begin
+  result:=factorial(n);
+  dbms_output.put_line(result);
+end;
+/
+
+------------------------------------------------------- 5.2 Exception Handling (customer) ---------------------------------------------
+
+create table customer(cid number(4), cname varchar(6), address varchar(6));
+insert into customer values(01, 'anuj', 'delhi');
+insert into customer values(01, 'ram', 'mumbai');
+
+SET SERVEROUTPUT ON;
+
+DECLARE
+    v_cid Customer.Cid%TYPE;
+    v_cname Customer.Cname%TYPE;
+    v_address Customer.Address%TYPE;
+BEGIN
+    SELECT Cid, Cname, Address
+    INTO v_cid, v_cname, v_address
+    FROM Customer
+    WHERE Cid = 01;
+    DBMS_OUTPUT.PUT_LINE('Customer ID: ' || v_cid);
+    DBMS_OUTPUT.PUT_LINE('Customer Name: ' || v_cname);
+    DBMS_OUTPUT.PUT_LINE('Customer Address: ' || v_address);
+
+EXCEPTION
+    WHEN NO_DATA_FOUND THEN
+        DBMS_OUTPUT.PUT_LINE('No customer found with the given ID.');
+    WHEN OTHERS THEN
+        DBMS_OUTPUT.PUT_LINE('An error occurred DBMS_LAB_EXAM: ' || SQLERRM);
+END;
+/
+
+------------------------------------------------------- 6.1 Queries (along with sub Queries) ---------------------------------------------
+
+CREATE TABLE EMPLOYEE (
+    EMP_ID NUMBER PRIMARY KEY,
+    EMP_NAME VARCHAR2(10),
+    DEPT_ID NUMBER,
+    SALARY NUMBER
+);
+
+INSERT INTO EMPLOYEE (EMP_ID, EMP_NAME, DEPT_ID, SALARY)
+VALUES (1, 'Alice', 101, 50000);
+INSERT INTO EMPLOYEE (EMP_ID, EMP_NAME, DEPT_ID, SALARY)
+VALUES (2, 'Bob', 102, 60000);
+INSERT INTO EMPLOYEE (EMP_ID, EMP_NAME, DEPT_ID, SALARY)
+VALUES (3, 'Charlie', 101, 55000);
+INSERT INTO EMPLOYEE (EMP_ID, EMP_NAME, DEPT_ID, SALARY)
+VALUES (4, 'David', 103, 52000);
+
+SELECT EMP_NAME, SALARY
+FROM EMPLOYEE
+WHERE SALARY > ANY (SELECT SALARY FROM EMPLOYEE WHERE DEPT_ID = 101);
+
+SELECT EMP_NAME, SALARY
+FROM EMPLOYEE
+WHERE SALARY > ALL (SELECT SALARY FROM EMPLOYEE WHERE DEPT_ID = 102);
+
+SELECT EMP_NAME
+FROM EMPLOYEE
+WHERE DEPT_ID IN (SELECT DEPT_ID FROM EMPLOYEE WHERE DEPT_ID = '101');
+
+SELECT EMP_NAME
+FROM EMPLOYEE
+WHERE EXISTS (SELECT DEPT_ID FROM EMPLOYEE WHERE DEPT_ID = 101);
+
+SELECT EMP_NAME
+FROM EMPLOYEE
+WHERE NOT EXISTS (SELECT DEPT_ID FROM EMPLOYEE WHERE DEPT_ID = 101);
+
+SELECT EMP_NAME AS NAME FROM EMPLOYEE
+UNION
+SELECT DEPT_NAME AS NAME FROM DEPARTMENT;
+
+SELECT EMP_NAME
+FROM EMPLOYEE
+WHERE DEPT_ID = 101
+INTERSECT
+SELECT EMP_NAME
+FROM EMPLOYEE
+WHERE DEPT_ID = 102;
+
+ALTER TABLE EMPLOYEE ADD CONSTRAINT CHECK_SALARY CHECK (SALARY > 0);
+
+
+
+------------------------------------------------------- 6.2 Explicit Cursor (customer) ---------------------------------------------
+
+SET SERVEROUTPUT ON;
+
+DECLARE
+    CURSOR customer_cursor IS
+        SELECT Cid, Cname, Address
+        FROM Customer;
+
+    v_cid Customer.Cid%TYPE;
+    v_cname Customer.Cname%TYPE;
+    v_address Customer.Address%TYPE;
+BEGIN
+    OPEN customer_cursor;
+    LOOP
+        FETCH customer_cursor INTO v_cid, v_cname, v_address;
+        EXIT WHEN customer_cursor%NOTFOUND;
+        DBMS_OUTPUT.PUT_LINE('Customer ID: ' || v_cid);
+        DBMS_OUTPUT.PUT_LINE('Customer Name: ' || v_cname);
+        DBMS_OUTPUT.PUT_LINE('Customer Address: ' || v_address);
+        DBMS_OUTPUT.PUT_LINE('--------------------------');
+    END LOOP;
+    CLOSE customer_cursor;
+EXCEPTION
+    WHEN OTHERS THEN
+        DBMS_OUTPUT.PUT_LINE('An error occurred: ' || SQLERRM);
+END;
+/
+
+------------------------------------------------------- 7.1 Aggregate functions, GROUP BY, HAVING ----------------------------------
+
+-- create table from 6.1
+SELECT DEPT_ID, COUNT(*) AS EMP_COUNT
+FROM EMPLOYEE
+GROUP BY DEPT_ID;
+
+SELECT DEPT_ID, SUM(SALARY) AS TOTAL_SALARY
+FROM EMPLOYEE
+GROUP BY DEPT_ID;
+
+SELECT DEPT_ID, AVG(SALARY) AS AVG_SALARY
+FROM EMPLOYEE
+GROUP BY DEPT_ID;
+
+SELECT DEPT_ID, AVG(SALARY) AS AVG_SALARY
+FROM EMPLOYEE
+GROUP BY DEPT_ID
+HAVING AVG(SALARY) = (SELECT MAX(AVG_SALARY) FROM (SELECT DEPT_ID, AVG(SALARY) AS AVG_SALARY FROM EMPLOYEE GROUP BY DEPT_ID));
+
+select dept_id, avg(salary) 
+from employee 
+group by dept_id 
+having dept_id=101;
+
+------------------------------------------------------- 7.2 implicit cursor -------------------------------------------
+
+SET SERVEROUTPUT ON;
+
+DECLARE
+    v_rows_affected NUMBER;
+BEGIN
+    UPDATE EMPLOYEE
+    SET SALARY = SALARY + 500;
+
+    v_rows_affected := SQL%ROWCOUNT;
+
+    DBMS_OUTPUT.PUT_LINE('Number of rows affected: ' || v_rows_affected);
+END;
+/
+
+------------------------------------------------------- 8.1 Aggregate functions, GROUP BY, HAVING -------------------------------------------
+
+CREATE TABLE PRODUCT (
+    Product_ID NUMBER PRIMARY KEY,
+    Product_Name VARCHAR2(50),
+    Price NUMBER
+);
+
+INSERT INTO PRODUCT (Product_ID, Product_Name, Price)
+VALUES (1, 'Product A', 100);
+INSERT INTO PRODUCT (Product_ID, Product_Name, Price)
+VALUES (2, 'Product B', 150);
+INSERT INTO PRODUCT (Product_ID, Product_Name, Price)
+VALUES (3, 'Product C', 200);
+INSERT INTO PRODUCT (Product_ID, Product_Name, Price)
+VALUES (4, 'Product D', 120);
+INSERT INTO PRODUCT (Product_ID, Product_Name, Price)
+VALUES (5, 'Product E', 180);
+
+SELECT COUNT(*) AS Total_Products
+FROM PRODUCT;
+
+select price, count(*) as tot_no 
+from product group by price;
+
+SELECT SUM(Price) AS Total_Price
+FROM PRODUCT;
+
+SELECT AVG(Price) AS Avg_Price
+FROM PRODUCT;
+
+SELECT Product_Name, Price
+FROM PRODUCT
+WHERE Price = (SELECT MAX(Price) FROM PRODUCT);
+
+SELECT Product_Name, Price
+FROM PRODUCT
+WHERE Price = (SELECT MIN(Price) FROM PRODUCT);
+
+select Product_ID, avg(Price) 
+from Product 
+group by Product_ID 
+having Product_ID=1;
+
+SELECT CASE
+           WHEN Price <= 100 THEN '0-100'
+           WHEN Price <= 200 THEN '101-200'
+           ELSE 'Above 200'
+       END AS Price_Range,
+       COUNT(*) AS Number_of_Products
+FROM PRODUCT
+GROUP BY CASE
+             WHEN Price <= 100 THEN '0-100'
+             WHEN Price <= 200 THEN '101-200'
+             ELSE 'Above 200'
+         END;
+
+SELECT CASE
+           WHEN Price <= 100 THEN '0-100'
+           WHEN Price <= 200 THEN '101-200'
+           ELSE 'Above 200'
+       END AS Price_Range,
+       COUNT(*) AS Number_of_Products,
+       SUM(Price) AS Total_Price
+FROM PRODUCT
+GROUP BY CASE
+             WHEN Price <= 100 THEN '0-100'
+             WHEN Price <= 200 THEN '101-200'
+             ELSE 'Above 200'
+         END
+HAVING COUNT(*) > 1 AND SUM(Price) > 200;
+
+------------------------------------------------------- 8.2 Armstrong Number ----------------------------------------------------------------
+
+
+declare
+    n number:=&n; 
+    s number:=0; 
+    r number;
+    m number; 
+  
+begin
+    m := n; 
+    while n>0 
+    loop 
+        r := mod(n , 10); 
+        s := s + (r*r*r); 
+        n := trunc(n / 10); 
+    end loop; 
+    dbms_output.put_line('-------------------------------------'); 
+
+    if m = s 
+    then
+        dbms_output.put_line('Yes it is a armstrong number'); 
+    else
+        dbms_output.put_line('No it is not a armstrong number'); 
+    end if; 
+    dbms_output.put_line('-------------------------------------'); 
+end;
+/
+
+
+
+------------------------------------------------------- 9.1functions ----------------------------------------------------------------
+
+SELECT TO_CHAR(12345.67, '99999.99') AS formatted_number FROM dual;
+SELECT TO_NUMBER('12345.67', '99999.99') AS number_value FROM dual;
+SELECT TO_DATE('2024-05-10', 'YYYY-MM-DD') AS date_value FROM dual;
+
+
+SELECT CONCAT('Hello, ', 'World!') AS concatenated_string FROM dual;
+SELECT LPAD('Hello', 10, '*') AS left_padded_string FROM dual;
+SELECT RPAD('Hello', 10, '*') AS right_padded_string FROM dual;
+SELECT LTRIM('   Hello   ') AS left_trimmed_string FROM dual;
+SELECT RTRIM('   Hello   ') AS right_trimmed_string FROM dual;
+SELECT LOWER('Hello') AS lower_case_string FROM dual;
+SELECT UPPER('Hello') AS upper_case_string FROM dual;
+SELECT INITCAP('hello world') AS init_cap_string FROM dual;
+SELECT LENGTH('Hello') AS string_length FROM dual;
+SELECT SUBSTR('Hello, World!', 1, 5) AS substring FROM dual;
+SELECT INSTR('Hello, World!', 'o') AS position FROM dual;
+
+
+SELECT SYSDATE AS current_date_time FROM dual;
+SELECT NEXT_DAY(SYSDATE, 'SATURDAY') AS next_saturday FROM dual;
+SELECT ADD_MONTHS(SYSDATE, 3) AS three_months_later FROM dual;
+SELECT LAST_DAY(SYSDATE) AS last_day_of_month FROM dual;
+SELECT MONTHS_BETWEEN(TO_DATE('2024-12-31', 'YYYY-MM-DD'), SYSDATE) AS months_difference FROM dual;
+SELECT LEAST(10, 5, 20) AS smallest_number FROM dual;
+SELECT GREATEST(10, 5, 20) AS largest_number FROM dual;
+SELECT TRUNC(SYSDATE, 'MONTH') AS first_day_of_month FROM dual;
+SELECT ROUND(123.456, 2) AS rounded_number FROM dual;
+SELECT TO_CHAR(SYSDATE, 'DD-MON-YYYY HH24:MI:SS') AS formatted_date_time FROM dual;
+SELECT TO_DATE('15-MAY-2024', 'DD-MON-YYYY') AS date_value FROM dual;
+
+
+
+
+
+------------------------------------------------------- 9.2 fibonacci ----------------------------------------------------------------
+
+
+DECLARE
+    n NUMBER := 10;
+    a NUMBER := 0;
+    b NUMBER := 1;
+BEGIN
+    DBMS_OUTPUT.PUT_LINE('Fibonacci Series up to ' || n || ' terms:');
+    
+    FOR i IN 1..n LOOP
+        DBMS_OUTPUT.PUT(a || ' ');
+        a := a + b;
+        b := a - b;
+    END LOOP;
+END;
+
+
+--------
+
+
+declare
+    first number := 0; 
+    second number := 1; 
+    temp number; 
+    n number := &n; 
+    i number;  
+begin
+    dbms_output.put_line('Series:'); 
+    dbms_output.put_line(first); 
+    dbms_output.put_line(second); 
+    for i in 2..n 
+    loop 
+        temp:=first+second; 
+        first := second; 
+        second := temp; 
+        dbms_output.put_line(temp); 
+    end loop; 
+end; 
+
+
+------------------------------------------------------- 10, 11. inner join ----------------------------------------------------------------
+
+CREATE TABLE Student (
+    Rollno NUMBER PRIMARY KEY,
+    Name VARCHAR2(50),
+    Address VARCHAR2(100),
+    Phno VARCHAR2(15),
+    Age NUMBER
+);
+
+CREATE TABLE StudentCourse (
+    Course_id NUMBER,
+    Rollno NUMBER,
+    CONSTRAINT fk_student_rollno FOREIGN KEY (Rollno) REFERENCES Student(Rollno)
+);
+
+INSERT INTO Student (Rollno, Name, Address, Phno, Age)
+VALUES (1, 'Alice', '123 Main St', '555-1234', 20);
+INSERT INTO Student (Rollno, Name, Address, Phno, Age)
+VALUES (2, 'Bob', '456 Elm St', '555-5678', 22);
+INSERT INTO Student (Rollno, Name, Address, Phno, Age)
+VALUES (3, 'Charlie', '789 Oak St', '555-9012', 21);
+
+INSERT INTO StudentCourse (Course_id, Rollno)
+VALUES (101, 1);
+INSERT INTO StudentCourse (Course_id, Rollno)
+VALUES (102, 2);
+INSERT INTO StudentCourse (Course_id, Rollno)
+VALUES (101, 3);
+
+SELECT s.Name, sc.Course_id
+FROM Student s
+INNER JOIN StudentCourse sc ON s.Rollno = sc.Rollno;
+
+------------------------------------------------------- 10.2 CASE ----------------------------------------------------------------
+
+SET SERVEROUTPUT ON;
+
+DECLARE
+  v_deptno NUMBER := 10;
+  v_deptname VARCHAR2(50) := 'ACCOUNTING';
+  v_location VARCHAR2(50);
+
+BEGIN
+  v_location := 
+    CASE
+      WHEN v_deptno = 10 AND v_deptname = 'ACCOUNTING' THEN
+        'New York' -- Assuming New York is the location for the ACCOUNTING department with dept_no=10
+      ELSE
+        'Department does not match the criteria'
+    END;
+
+  DBMS_OUTPUT.PUT_LINE('Location: ' || v_location);
+END;
+/
+
+------------------------------------------------------- 11.2 conditional ----------------------------------------------------------------
+
+SET SERVEROUTPUT ON;
+
+DECLARE
+  v_deptno NUMBER := 10;
+  v_deptname VARCHAR2(50) := 'ACCOUNTING';
+  v_location VARCHAR2(50);
+
+BEGIN
+  IF v_deptno = 10 AND v_deptname = 'ACCOUNTING' THEN
+    v_location := 'New York'; -- Assuming New York is the location for the ACCOUNTING department with dept_no=10
+  ELSE
+    v_location := 'Department does not match the criteria';
+  END IF;
+
+  DBMS_OUTPUT.PUT_LINE('Location: ' || v_location);
+END;
+/
+
+
+
+

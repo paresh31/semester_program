@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Booking</title>
+</head>
+<body>
+    <h1>Ticket Booking</h1>
+    <script>
+        let seats = prompt("Enter number of seats: ");
+        let price = 150;
+        let discount = 1;
+
+        if(discount == 0){
+            document.write("Total Amount :" + (seats * price));
+        }
+        if(discount == 1){
+            document.write("Total Discount :"+ (seats * price * (10/100)));
+        }
+
+    </script>
+</body>
+</html>

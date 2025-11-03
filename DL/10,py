@@ -1,0 +1,83 @@
+import numpy as np
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import OneHotEncoder
+
+# Activation functions and their derivatives
+def sigmoid(x):
+    return 1 / (1 + np.exp(-x))
+
+def sigmoid_derivative(x):
+    return x * (1 - x)
+
+# Neural Network class
+class NeuralNetwork:
+    def __init__(self, input_size, hidden_size, output_size, learning_rate=0.1):
+        # Initialize weights and biases
+        self.learning_rate = learning_rate
+        self.weights_input_hidden = np.random.rand(input_size, hidden_size)
+        self.bias_hidden = np.random.rand(1, hidden_size)
+        self.weights_hidden_output = np.random.rand(hidden_size, output_size)
+        self.bias_output = np.random.rand(1, output_size)
+
+    def forward(self, X):
+        # Feedforward pass
+        self.hidden_input = np.dot(X, self.weights_input_hidden) + self.bias_hidden
+        self.hidden_output = sigmoid(self.hidden_input)
+        self.output_input = np.dot(self.hidden_output, self.weights_hidden_output) + self.bias_output
+        self.output = sigmoid(self.output_input)
+        return self.output
+
+    def backward(self, X, y, output):
+        # Backpropagation pass
+        output_error = y - output
+        output_delta = output_error * sigmoid_derivative(output)
+
+        hidden_error = output_delta.dot(self.weights_hidden_output.T)
+        hidden_delta = hidden_error * sigmoid_derivative(self.hidden_output)
+
+        # Update weights and biases
+        self.weights_hidden_output += self.hidden_output.T.dot(output_delta) * self.learning_rate
+        self.bias_output += np.sum(output_delta, axis=0) * self.learning_rate
+        self.weights_input_hidden += X.T.dot(hidden_delta) * self.learning_rate
+        self.bias_hidden += np.sum(hidden_delta, axis=0) * self.learning_rate
+
+    def train(self, X, y, epochs=10000):
+        for epoch in range(epochs):
+            output = self.forward(X)
+            self.backward(X, y, output)
+            if epoch % 1000 == 0:
+                loss = np.mean(np.square(y - output))
+                print(f"Epoch {epoch}, Loss: {loss}")
+
+    def predict(self, X):
+        output = self.forward(X)
+        return np.argmax(output, axis=1)
+
+# Load and preprocess Iris dataset
+iris = load_iris()
+X = iris.data
+y = iris.target.reshape(-1, 1)
+
+# One-hot encode target labels
+# One-hot encode target labels
+encoder = OneHotEncoder(sparse_output=False)
+y_encoded = encoder.fit_transform(y)
+
+# Split dataset into train and test sets
+X_train, X_test, y_train, y_test = train_test_split(X, y_encoded, test_size=0.2, random_state=42)
+
+# Initialize and train the neural network
+nn = NeuralNetwork(input_size=4, hidden_size=5, output_size=3)
+nn.train(X_train, y_train, epochs=5000)
+
+# Test the model
+predictions = nn.predict(X_test)
+y_test_labels = np.argmax(y_test, axis=1)
+
+# Print results
+correct_predictions = np.sum(predictions == y_test_labels)
+accuracy = correct_predictions / len(y_test_labels) * 100
+print(f"Accuracy: {accuracy:.2f}%")
+print(f"Predictions: {predictions}")
+print(f"Actual: {y_test_labels}")

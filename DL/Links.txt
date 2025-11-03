@@ -1,0 +1,18 @@
+https://colab.research.google.com/drive/1lFxksMS-79S4yRm8u5r-eLZF4zp6wOX5?usp=sharing ----- NAIVE BAIS
+
+https://colab.research.google.com/drive/12QAp95x6kHmZ52bnbdClRZQM9L8CqF-e?usp=sharing  ------- SVM algorithm
+
+https://colab.research.google.com/drive/1rwBwg_l4DOm2FDErjIaN5WamEELBt4aC?usp=sharing  ---- logistic regression
+
+https://colab.research.google.com/drive/1f6cTP9kYUobk8KdCOPl73pecmD1mJ_px?usp=sharing ------ KNN ALGORITHM
+
+https://colab.research.google.com/drive/1CU2lAem-1oNGx_V9aEp828pUB0uk7bzZ?usp=sharing ------ SVM Classification
+
+https://colab.research.google.com/drive/1993uu1gR-3rSZ9ZjvcBdcsefFxKM_vCC#scrollTo=jEPATpKw0nTe ----OneHotEncoding
+
+https://colab.research.google.com/drive/1kR8rJRI37kzD_HP2CWi3udk_bI4fF0QR#scrollTo=njjX6PyTutiW ----Categorical Encoding
+
+https://colab.research.google.com/drive/1sINlpiFcU4vTChy6jLiKZYDemC0QAcGl?usp=sharing --- ANN with back propagation
+
+https://colab.research.google.com/drive/1woBebXtljLOIGI2WYMTm4cfJLmiOwl5K?usp=sharing ---- PCA
+

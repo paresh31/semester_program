@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <style>
+        table,
+        th,
+        td {
+            border: 1px solid black;
+            border-style: solid;
+        }
+
+        th,
+        td {
+            padding: 15px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>The table element</h1>
+    <table>
+        <tr>
+            <th>Month</th>
+            <th>Savings</th>
+        </tr>
+        <tr>
+            <td>January</td>
+            <td>$100</td>
+        </tr>
+        <tr>
+            <td>February</td>
+            <td>$80</td>
+        </tr>
+    </table>
+    <h1>Colspan and rowspan</h1>
+    <h3>Cell that spans two columns:</h3>
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th colspan="2">Phone</th>
+        </tr>
+
+        <tr>
+            <td>Rahul Dravid</td>
+            <td>rahul.d@example.com</td>
+            <td>123-45-678</td>
+            <td>212-00-546</td>
+        </tr>
+    </table>
+    <h3>Cell that spans two rows:</h3>
+    <table>
+        <tr>
+            <th>Name:</th>
+            <td>Rahul Dravid</td>
+        </tr>
+        <tr>
+            <th>Email:</th>
+            <td>rahul.d@example.com</td>
+        </tr>
+        <tr>
+            <th rowspan="2">Phone:</th>
+            <td>123-45-678</td>
+        </tr>
+        <tr>
+            <td>212-00-546</td>
+        </tr>
+    </table>
+</body>
+
+</html>

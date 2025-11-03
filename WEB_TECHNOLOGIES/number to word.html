@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        function numberToWords(num) {
+            const units = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+            const teens = ['ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+            const tens = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+
+            function convertToWords(n) {
+                let str = '';
+                let i = 0;
+
+                while (n > 0) {
+                    if (n % 1000 !== 0) {
+                        str = `${convertHundreds(n % 1000)} ${thousands[i]} ${str}`;
+                    }
+                    n = Math.floor(n / 1000);
+                    i++;
+                }
+
+                return str.trim();
+            }
+
+            function convertHundreds(n) {
+                let str = '';
+
+                if (n >= 100) {
+                    str += `${units[Math.floor(n / 100)]} hundred `;
+                    n %= 100;
+                }
+
+                if (n >= 20) {
+                    str += `${tens[Math.floor(n / 10)]} `;
+                    n %= 10;
+                } else if (n >= 10) {
+                    return `${teens[n - 10]} `;
+                }
+
+                if (n > 0) {
+                    str += `${units[n]} `;
+                }
+
+                return str;
+            }
+
+            return convertToWords(num);
+        }
+
+        a = prompt("Enter a number");
+        n = parseInt(a);
+        if (n == 0) {
+            console.log("Zero");
+        }
+        if (n > 9999) {
+            console.log("Out of range");
+        }
+        console.log(numberToWords(n));
+
+    </script>
+</body>
+
+</html>

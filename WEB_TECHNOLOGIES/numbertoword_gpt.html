@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <label for="">Enter a number</label>
+    <input type="text" id="inputField"><br><br>
+    <label for="">Number in words</label>
+    <input type="text" id="outputField" readonly><br><br>
+    <button onclick="convertNumberToWords()">Convert</button>
+    <script>
+        function convertNumberToWords() {
+            var inputField = document.getElementById('inputField');
+            var outputField = document.getElementById('outputField');
+            var n = parseInt(inputField.value);
+            if (n < 0 || n > 999) {
+                outputField.value = "out of range";
+            } else {
+                var words = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+                var tens = ['', '', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+
+                if (n < 20) {
+                    outputField.value = words[n];
+                } else {
+                    var digits = n.toString().split('');
+                    if (digits.length === 2) {
+                        outputField.value = tens[digits[0]];
+                        if (digits[1] !== '0') {
+                            outputField.value += ' ' + words[digits[1]];
+                        }
+                    } else {
+                        outputField.value = words[digits[0]] + ' hundred';
+                        if (digits[1] !== '0') {
+                            outputField.value += ' ' + tens[digits[1]];
+                        }
+                        if (digits[2] !== '0') {
+                            outputField.value += ' ' + words[digits[2]];
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>

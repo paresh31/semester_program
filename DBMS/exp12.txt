@@ -1,0 +1,204 @@
+procedures
+
+syntax:
+create [or replace] procedure name [(parameter[,parameter, ...])]
+{IS|AS}
+[local decalrations]
+begin
+executable
+
+
+
+program 1:
+set serveroutput on
+create or replace procedure wish AS
+begin 
+    dbms_output.put_line('Hello Good morning...');
+end;
+/
+
+
+
+
+program 2:
+create or replace procedure tot (n1 in number, n2 in number,s out number)
+is 
+begin
+   s:= n1 + n2;
+   dbms_output.put_line('addition is '||s);
+end;
+/
+
+
+
+
+
+program 3:
+create or replace procedure fact (n in number, f out number)
+is
+i integer; 
+begin
+  i:=1;
+  f:=1;
+  while i<=n
+    loop
+      f:=f*i;
+      i:=i*1;
+    end loop;
+end;
+/
+
+exec fact(5, :a);
+print a
+
+
+-----------------------------------------------------------
+-- Procedure to insert a record into a table:
+CREATE OR REPLACE PROCEDURE aec(code varchar2, branch varchar)
+AS
+BEGIN
+    INSERT INTO aec VALUES('A9', 'CSE');
+END;
+/
+-----------------------------------------------------------
+
+
+
+
+
+function in sql:
+
+syntax:
+create [or replace] function name
+    [(parameter[,parameter, ...])]
+return datatype
+{is | as}
+[local declarations]
+begin 
+    executable statements
+return value;
+[exception
+  exception handlers]
+end [name];
+
+
+
+program:
+create or replace function fnfact(n number) return number
+is
+    b number;
+begin
+  b:=1;
+  for i in 1..n
+    loop
+      b:=b*i;
+    end loop;
+    return b;
+end;
+/
+
+
+var f number;
+begin
+  :f:=fnfact(5);
+end;
+/
+
+
+declare
+k number;
+n number;
+begin
+  n:=&n;
+  k:=fnfact(n);
+  dbms_output.put_line('Factorial is '||k);
+end;
+
+
+
+
+-- step 1 : package creation:
+create or replace package first is
+    procedure numbers;
+function fnfact(n number) return number;
+end;
+/
+
+-- step 2 : package body:
+create or replace package body first is 
+    procedure numbers is
+begin
+  for i in 1..6
+    loop
+      dbms_output.put_line('i = '|| i);
+    end loop;
+end;
+function fnfact(n number) return number
+is
+    b number;
+begin
+  b:=1;
+  for i in 1..n
+    loop
+      b:=b*i;
+    end loop;
+    return b;
+    end;
+end;
+/
+
+-- step 3 : using package:
+declare
+    k number;
+begin
+  first.numbers;
+  k:= first.fnfact(5);
+  dbms_output.put_line('Fact = '||k);
+end;
+/
+
+-- if it dosen't work declare a variable
+var f number;
+begin
+  :f:=fnfact(5);
+end;
+/
+
+-- after that print the variable name
+
+
+
+
+------------------------------------------------------
+function example program:
+
+CREATE OR REPLACE FUNCTION calculate_area(length NUMBER, width NUMBER)
+RETURN NUMBER
+IS
+    area NUMBER;
+BEGIN
+    area := length * width;
+    RETURN area;
+END;
+/
+CREATE OR REPLACE FUNCTION calculate_perimeter(length NUMBER, width NUMBER)
+RETURN NUMBER
+IS
+    perimeter NUMBER;
+BEGIN
+    perimeter := 2 * (length + width);
+    RETURN perimeter;
+END;
+/
+DECLARE
+    l NUMBER := 5;
+    w NUMBER := 10;
+    a NUMBER;
+    p NUMBER;
+BEGIN
+    a := calculate_area(l, w);
+    p := calculate_perimeter(l, w);
+    DBMS_OUTPUT.PUT_LINE('Area: ' || a);
+    DBMS_OUTPUT.PUT_LINE('Perimeter: ' || p);
+END;
+/

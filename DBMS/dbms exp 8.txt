@@ -1,0 +1,491 @@
+set serveroutput ON
+BEGIN
+dbms_output.put_line('Welcome to AIML');
+END;
+/
+
+set serveroutput ON
+
+DECLARE
+  a integer := 10;
+  b integer := 20;
+  c integer;
+BEGIN
+  c := a + b;
+  dbms_output.put_line('Addition :' || c);
+  c := a - b;
+  dbms_output.put_line('Subtraction :' || c);
+END;
+/
+
+
+DECLARE
+  a integer:= &a;
+  b integer:= &b;
+  c integer;
+BEGIN
+  c := a + b;
+  dbms_output.put_line('Addition :' || c);
+  c := a - b;
+  dbms_output.put_line('Subtraction :' || c);
+END;
+/
+
+
+DECLARE
+  a integer := &a;
+  name varchar2(10) := &name;
+BEGIN
+  dbms_output.put_line('integer is:' || a);
+  dbms_output.put_line('name is:' || name);
+END;
+/
+
+
+DECLARE
+  pi CONSTANT double precision := 3.1415;
+  r integer := &radius;
+  area real;
+BEGIN
+  area := pi*r*r;
+  dbms_output.put_line('area is:'|| area);
+END;
+/
+
+
+
+DECLARE
+  age integer;
+  name varchar2(10);
+BEGIN
+  name:='Paresh';
+  age:=20;
+  dbms_output.put_line(name);
+  dbms_output.put_line(age);
+END;
+/
+
+
+
+DECLARE
+V_NEW_NAME varchar2(10);
+BEGIN
+dbms_output.put_line ('My Name is :- '||:V_NEW_NAME);
+EXCEPTION WHEN OTHERS THEN
+dbms_output.put_line(SQLERRM);
+END;
+
+
+
+
+select ename, job from empl
+where
+eid = &uinput;
+
+
+VARIABLE v_bindl VARCHAR2 (10) ;
+EXEC :v_bindl := 'RebellionRider';
+set serveroutput on;
+BEGIN
+  :v_bindl := 'Paresh Mahato';
+  dbms_output.put_line(:v_bindl);
+END;
+/
+
+
+
+
+VARIABLE v_bindl VARCHAR2 (15) ;
+EXEC :v_bindl := 'RebellionRider';
+set serveroutput on;
+BEGIN
+  :v_bindl := 'Paresh Mahato';
+  dbms_output.put_line(:v_bindl);
+END;
+/
+print :v_bindl;
+
+
+set autoprint on;
+variable v_bind2 varchar2(15);
+exec :v_bind2 := 'Paresh Mahato';
+
+
+
+
+create procedure p4
+  (n1 IN number,n2 IN number,n3 OUT number)as
+begin
+  n3 :=n1+n2;
+end;
+/
+
+
+set serveroutput on;
+variable v1 number;
+exec p4(4,5,:v1)
+
+
+
+
+set serveroutput on;
+declare
+   p number(5);
+   t number(5);
+   r number(5);
+   si number(5);
+begin
+   p:=&p;
+   t:=&t;
+   r:=&r;
+   si:=(p*t*r)/100;
+dbms_output.put_line('result='||si);
+end;
+
+
+set serveroutput on;
+declare
+   da number(6);
+begin
+  select dno into da from days where dname='friday';
+  if da=1 then
+  	dbms_output.put_line('Location is NEWYORK');
+  elsif da=2 then
+  	dbms_output.put_line('Location is DALLAS');
+  elsif da=3 then
+  	dbms_output.put_line('Location is CHICAGO');
+  elsif da=4 then
+  	dbms_output.put_line('Location is LONDON');
+  elsif da=5 then
+  	dbms_output.put_line('Location is WASHINGTON');
+  elsif da=6 then
+  	dbms_output.put_line('Location is CANADA');
+  else 	
+ dbms_output.put_line('Location is BOSTON');
+  end if;
+end;
+/
+
+set serveroutput on;
+declare
+   da number(6);
+begin
+  select dno into da from days where dname='friday';
+  if da=1 then
+  	dbms_output.put_line('Location is NEWYORK');
+  elsif da=2 then
+  	dbms_output.put_line('Location is DALLAS');
+  elsif da=3 then
+  	dbms_output.put_line('Location is CHICAGO');
+  elsif da=4 then
+  	dbms_output.put_line('Location is LONDON');
+  elsif da=5 then
+  	dbms_output.put_line('Location is WASHINGTON');
+  elsif da=6 then
+  	dbms_output.put_line('Location is CANADA');
+  else 	
+ dbms_output.put_line('Location is BOSTON');
+  end if;
+end;
+/
+
+ insert into days values(2,'monday');
+ insert into days values(3,'tuesday');
+ insert into days values(4,'wednesday');
+ insert into days values(5,'thursday');
+ insert into days values(6,'friday');
+ insert into days values(7,'saturaday');
+
+set serveroutput on;
+declare 
+  da number(6);
+begin
+   select dno into da from days where dname='monday';
+case da 
+   when 1 then dbms_output.put_line('Location is NEWYORK');
+   when 2 then dbms_output.put_line('Location is CHICAGO');
+   when 3 then dbms_output.put_line('Location is LONDON');
+   when 4 then dbms_output.put_line('Location is WASHINGTON');
+   when 5 then dbms_output.put_line('Location is CANADA');
+   else dbms_output.put_line('Location is BOSTON');
+end case;
+end;
+/
+
+
+
+
+declare
+a number(2);
+begin
+a:=&a;
+if a=10 then
+dbms_output.put_line('a value is 10');
+elsif a=20 then
+dbms_output.put_line('a value is 20');
+elsif a=30 then
+dbms_output.put_line('a value is 30');
+elsif a=40 then
+dbms_output.put_line('a value is 40');
+else 
+dbms_output.put_line('a value is 50');
+end if;
+end;
+/
+
+
+declare 
+   i number:=1;
+begin 
+loop
+    dbms_output.put_line('i='||i);
+    i:=i+1;
+exit when i>5;
+end loop;
+end;
+/
+
+
+
+
+
+ declare 
+ n number(2);
+ i number:=2;
+ begin 
+ n:=&n;
+ loop
+    dbms_output.put_line('i='||i);
+    i:=n/2;
+ exit when i>n;
+end loop;
+end;
+/
+
+set serveroutput on;
+declare 
+  i number:=20;
+  begin 
+while i<=1
+loop
+   dbms_output.put_line('i value is' ||i);
+   i:=i+1;
+end loop;
+end;
+
+
+
+
+
+
+DECLARE
+a integer;
+BEGIN
+a:=&a;
+if a<5 then
+dbms_output.put_line(a);
+END if;
+dbms_output.put_line('Not mentioned');
+END;
+/
+
+
+
+DECLARE  
+   a number(3) := 500;  
+BEGIN
+   IF( a < 20 ) THEN   
+      dbms_output.put_line('a is less than 20 ' );  
+   ELSE  
+      dbms_output.put_line('a is not less than 20 ' );  
+   END IF;  
+   dbms_output.put_line('value of a is : ' || a);  
+END;  
+
+
+DECLARE  
+   grade char(1) := 'A';  
+BEGIN  
+   CASE grade  
+      when 'A' then dbms_output.put_line('Excellent');  
+      when 'B' then dbms_output.put_line('Very good');  
+      when 'C' then dbms_output.put_line('Good');  
+      when 'D' then dbms_output.put_line('Average');  
+      when 'F' then dbms_output.put_line('Passed with Grace');  
+      else dbms_output.put_line('Failed');  
+   END CASE;  
+END; 
+
+DECLARE  
+i NUMBER := 1;  
+BEGIN  
+LOOP  
+EXIT WHEN i>10;  
+DBMS_OUTPUT.PUT_LINE(i);  
+i := i+1;  
+END LOOP;  
+END; 
+
+
+
+DECLARE   
+VAR1 NUMBER;  
+VAR2 NUMBER;  
+BEGIN   
+VAR1:=100;  
+VAR2:=1;  
+LOOP  
+DBMS_OUTPUT.PUT_LINE (VAR1*VAR2);  
+IF (VAR2=10) THEN  
+EXIT;  
+END IF;  
+VAR2:=VAR2+1;  
+END LOOP;  
+END; 
+
+
+
+
+DECLARE  
+i INTEGER := 1;  
+BEGIN  
+WHILE i <= 10 LOOP  
+DBMS_OUTPUT.PUT_LINE(i);  
+i := i+1;  
+END LOOP;  
+END;  
+
+
+
+DECLARE   
+VAR1 NUMBER;  
+VAR2 NUMBER;  
+BEGIN   
+VAR1:=200;  
+VAR2:=1;  
+WHILE (VAR2<=10)  
+LOOP  
+DBMS_OUTPUT.PUT_LINE (VAR1*VAR2);  
+VAR2:=VAR2+1;  
+END LOOP;  
+END; 
+
+
+
+BEGIN  
+FOR k IN 1..5 LOOP 
+DBMS_OUTPUT.PUT_LINE(k);  
+END LOOP;  
+END;  
+
+
+
+DECLARE   
+VAR1 NUMBER;  
+BEGIN   
+VAR1:=10;  
+FOR VAR2 IN 1..5 
+LOOP  
+DBMS_OUTPUT.PUT_LINE (VAR1*VAR2);  
+END LOOP;  
+END; 
+
+
+
+
+DECLARE 
+BEGIN 
+FOR VAR2 IN REVERSE 1..5 
+LOOP  
+DBMS_OUTPUT.PUT_LINE (VAR2);  
+END LOOP;  
+END;  
+
+
+DECLARE  
+   a number(2) := 30;  
+BEGIN  
+   <<loopstart>>  
+   WHILE a < 40 LOOP  
+      dbms_output.put_line ('value of a: ' || a);  
+      a := a + 1;  
+      IF a = 35 THEN  
+         a := a + 1;  
+         GOTO loopstart;  
+      END IF;  
+   END LOOP;  
+END;  
+/ 
+
+
+
+
+
+factorial of A number
+
+DECLARE
+i integer;
+n integer;
+fact integer;
+BEGIN
+n := &n;
+fact := 1;
+for i in 1..n
+  loop
+    fact := fact*i;
+END LOOP;
+dbms_output.put_line(fact);
+END;
+/
+
+
+
+Palindrome number
+DECLARE
+r number;
+n number;
+t number;
+ans number := 0;
+BEGIN
+ n:=&n;
+ t := n;
+ while n>0
+  loop
+    r := mod(n,10);
+    ans := (ans*10) + r;
+    n:=trunc(n/10);
+ end loop;
+if t=ans then
+ dbms_output.put_line('palindrome number');
+else
+ dbms_output.put_line('Not a palindrome number');
+end if ;
+END;
+/
+
+
+
+
+Fibonacci Series
+DECLARE
+n1 number:=0;
+n2 number:=1;
+n3 number;
+i number;
+n number;
+BEGIN
+ n := &n;
+ dbms_output.put_line(n1);
+ dbms_output.put_line(n2);
+ for  i in 2..n
+  loop
+    n3:=n1+n2;
+    n1:=n2;
+    n2:=n3;
+    dbms_output.put_line(' '||n3);
+  end loop;
+END;
+/
+
+
+

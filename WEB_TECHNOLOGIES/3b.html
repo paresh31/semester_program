@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Details</title>
+</head>
+<body>
+    <h1><p id="ltemp"></p></h1>
+    <script>
+        let t = `Movies List "Favourite"`;
+        document.getElementById("ltemp").innerHTML = t;
+
+        var movies = [
+        {
+            name: "RRR", starring: "Charan, NTR", language: "Telugu", rating: '5'
+        },
+        {
+            name: "Kalki", starring: "Amithab, Prabhas", language: "Telugu", rating: '5'
+        },
+        {
+            name: "Pushpa", starring: "Allu Arjun", language: "Telugu", rating: '5'
+        }
+        ];
+        for(var i = 0; i < movies.length; i++)
+        {
+            document.write(movies[i].name + " " + movies[i].starring + " " + movies[i].language + " " + movies[i].rating + '<br/>');
+        }
+    </script>    
+</body>
+</html>

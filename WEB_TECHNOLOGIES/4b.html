@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Class</title>
+</head>
+<body>
+    <h3>About class constructor</h3>
+
+    <p id="demo"></p>
+    <script>
+        class Person{
+            constructor(name, age){
+                this.name = name;
+                this.age = age;
+            }
+            present(){
+                return 'My name' + this.name + ' my age' + this.age;
+            }
+        }
+        class Employee extends Person{
+            constructor(name, age){
+                super(name, age);
+            }
+            show(){
+                return this.present();
+            }
+        }
+        const emp = new Employee("Aditya", "25");
+        document.getElementById("demo").innerHTML = emp.show();
+    </script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Event Handling Examples</title>
+</head>
+
+<body>
+    <h2>Event Handling Examples</h2>
+    <button onclick="openWindow()">Open Window</button>
+    <button onclick="changeColor()">Change Background Color</button>
+    <label for="month">Month:</label>
+    <select id="month">
+        <option value="1">January</option>
+        <option value="2">February</option>
+        <option value="3">March</option>
+        <option value="4">April</option>
+        <option value="5">May</option>
+        <option value="6">June</option>
+        <option value="7">July</option>
+        <option value="8">August</option>
+        <option value="9">September</option>
+        <option value="10">October</option>
+        <option value="11">November</option>
+        <option value="12">December</option>
+    </select>
+    <label for="year">Year:</label>
+    <input type="number" id="year" min="1900" max="2100" step="1" value="2024">
+    <button onclick="displayCalendar()">Show Calendar</button>
+    <div id="calendar"></div><br><br>
+    <span onmouseover="mouseOver()">Hover over me</span>
+
+    <script>
+        function openWindow() {
+            window.open('https://www.aec.edu.in', '_blank', 'width=500,height=500');
+        }
+
+        function changeColor() {
+            const colors = ['red', 'green', 'blue', 'yellow', 'orange' , 'purple', 'lime'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            document.body.style.backgroundColor = randomColor;
+        }
+
+        function displayCalendar() {
+            const month = document.getElementById('month').value;
+            const year = document.getElementById('year').value;
+            const date = new Date(year, month - 1, 1);
+            const daysInMonth = new Date(year, month, 0).getDate();
+
+            let calendar = '<table><tr><th>Sun</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th></tr><tr>';
+            let dayOfWeek = date.getDay();
+
+            for (let i = 0; i < dayOfWeek; i++) {
+                calendar += '<td></td>';
+            }
+
+            for (let i = 1; i <= daysInMonth; i++) {
+                if (dayOfWeek == 7) {
+                    calendar += '</tr><tr>';
+                    dayOfWeek = 0;
+                }
+                calendar += '<td>' + i + '</td>';
+                dayOfWeek++;
+            }
+
+            calendar += '</tr></table>';
+
+            document.getElementById('calendar').innerHTML = calendar;
+        }
+
+        function mouseOver() {
+            alert('Mouse over event detected!');
+        }
+    </script>
+</body>
+
+</html>

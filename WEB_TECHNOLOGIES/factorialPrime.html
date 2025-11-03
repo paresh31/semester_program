@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Number Operations</title>
+</head>
+<body>
+    <label for="numberInput">Enter a number:</label>
+    <input type="text" id="numberInput">
+    <button onclick="calculateFactorial()">Factorial</button>
+    <button onclick="calculateFibonacci()">Fibonacci</button>
+    <button onclick="calculatePrime()">Prime</button>
+    <button onclick="checkPalindrome()">Palindrome</button><br><br>
+    <div id="result"></div>
+
+    <script>
+        function calculateFactorial() {
+            const number = parseInt(document.getElementById('numberInput').value);
+            if (!isNaN(number) && number >= 0) {
+                let factorial = 1;
+                for (let i = 2; i <= number; i++) {
+                    factorial *= i;
+                }
+                document.getElementById('result').textContent = `Factorial of ${number} is ${factorial}`;
+            } else {
+                document.getElementById('result').textContent = 'Please enter a valid non-negative integer';
+            }
+        }
+
+        function calculateFibonacci() {
+            const number = parseInt(document.getElementById('numberInput').value);
+            if (!isNaN(number) && number >= 0) {
+                let fibonacci = [0, 1];
+                for (let i = 2; i <= number; i++) {
+                    fibonacci[i] = fibonacci[i - 1] + fibonacci[i - 2];
+                }
+                document.getElementById('result').textContent = `Fibonacci series up to ${number}: ${fibonacci.slice(0, number + 1).join(', ')}`;
+            } else {
+                document.getElementById('result').textContent = 'Please enter a valid non-negative integer';
+            }
+        }
+
+        function calculatePrime() {
+            const number = parseInt(document.getElementById('numberInput').value);
+            if (!isNaN(number) && number >= 0) {
+                let primes = [];
+                for (let i = 2; i <= number; i++) {
+                    let isPrime = true;
+                    for (let j = 2; j <= Math.sqrt(i); j++) {
+                        if (i % j === 0) {
+                            isPrime = false;
+                            break;
+                        }
+                    }
+                    if (isPrime) {
+                        primes.push(i);
+                    }
+                }
+                document.getElementById('result').textContent = `Prime numbers up to ${number}: ${primes.join(', ')}`;
+            } else {
+                document.getElementById('result').textContent = 'Please enter a valid non-negative integer';
+            }
+        }
+
+        function checkPalindrome() {
+            const input = document.getElementById('numberInput').value;
+            const reversed = input.split('').reverse().join('');
+            const isPalindrome = input === reversed;
+            if (isPalindrome) {
+                document.getElementById('result').textContent = `${input} is a palindrome`;
+            } else {
+                document.getElementById('result').textContent = `${input} is not a palindrome`;
+            }
+        }
+    </script>
+</body>
+</html>

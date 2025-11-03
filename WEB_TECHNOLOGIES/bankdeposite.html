@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        a = prompt("Enter number", "")
+        n = parseInt(a);
+        thousand = Math.floor(n / 1000);
+        n = n - thousand * 1000;
+
+        hundred = Math.floor(n / 100);
+        n = n - hundred * 100;
+
+
+        fifty = Math.floor(n / 50);
+        n = n - fifty * 50;
+
+
+        twenty = Math.floor(n / 20);
+        n = n - twenty * 20;
+
+
+        ten = Math.floor(n / 10);
+        n = n - ten * 10;
+
+
+        five = Math.floor(n / 5);
+        n = n - five * 5;
+
+
+        two = Math.floor(n / 2);
+        n = n - two * 2;
+
+
+        one = Math.floor(n / 1);
+        n = n - one * 1;
+
+        document.write(
+            "1000: " + thousand + 
+            "<br>100: " + hundred + 
+            "<br>50: " + fifty + 
+            "<br>20: " + twenty + 
+            "<br>10: " + ten + 
+            "<br>5: " + five + 
+            "<br>2: " + two + 
+            "<br>1: " + one 
+    
+    );
+
+
+
+    </script>
+</body>
+
+</html>

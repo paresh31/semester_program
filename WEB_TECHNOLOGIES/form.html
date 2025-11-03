@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="submit_form.php" method="POST">
+        <label for="username">Name:</label>
+        <input type="text" id="username" name="username" required><br><br>
+        
+        <label for="favcolor">Favorite Color:</label>
+        <input type="color" id="favcolor" name="favcolor"><br><br>
+        
+        <label for="birthday">Birthday:</label>
+        <input type="date" id="birthday" name="birthday"><br><br>
+        
+        <label for="cars">Car Preference:</label>
+        <select id="cars" name="cars">
+          <option value="volvo">Volvo</option>
+          <option value="bmw">BMW</option>
+          <option value="audi">Audi</option>
+        </select><br><br>
+        
+        <label for="browsers">Browser:</label>
+        <input type="text" id="browsers" list="browser-list">
+        <datalist id="browser-list">
+          <option value="Chrome">
+          <option value="Firefox">
+          <option value="Safari">
+        </datalist><br><br>
+        
+        <input type="submit" value="Submit">
+      </form>
+      
+
+</body>
+</html>

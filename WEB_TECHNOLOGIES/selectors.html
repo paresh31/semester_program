@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selector Examples</title>
+    <style>
+        .container ul li {
+            color: blue;
+        }
+
+        .container>.box {
+            background-color: rgb(70, 189, 229);
+        }
+
+        .box+.box {
+            margin-top: 50px;
+        }
+
+        .box~.box {
+            border: 3px solid black;
+        }
+
+        .box[class="box"] {
+            padding: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Selector Examples</h2>
+        <ul>
+            <li>Item 1</li>
+            <li>Item 2</li>
+            <li>Item 3</li>
+        </ul>
+        <div class="box">Box 1</div>
+        <div class="box">Box 2</div>
+        <div class="box">Box 3</div>
+    </div>
+</body>
+
+</html>
